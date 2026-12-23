@@ -1,573 +1,198 @@
 <!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Dans ma valise</title>
-    <style>
-      :root {
-        color-scheme: light;
-        --bg: #e8eef2;
-        --card: #fff;
-        --ink: #17263c;
-        --soft: #526178;
-        --line: #b9c6d3;
-        --accent: #a3214f;
-        --on: #fff;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          color-scheme: dark;
-          --bg: #111b2a;
-          --card: #1b283b;
-          --ink: #edf2f7;
-          --soft: #a9b7ca;
-          --line: #3b4d66;
-          --accent: #ff8fb1;
-          --on: #21101a;
-        }
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font:
-          1rem/1.5 system-ui,
-          sans-serif;
-        padding: 1rem;
-      }
-      main {
-        max-width: 34rem;
-        margin: auto;
-        background: var(--card);
-        border-radius: 2.5rem 2.5rem 0.75rem 0.75rem;
-        padding: 1.25rem 1.25rem 2rem;
-      }
-      main::before {
-        content: "";
-        display: block;
-        width: 1.4rem;
-        height: 1.4rem;
-        margin: 0 auto 1rem;
-        border-radius: 50%;
-        background: var(--bg);
-        border: 4px solid var(--accent);
-      }
-      h1 {
-        font:
-          700 2.2rem/1.1 Georgia,
-          serif;
-        margin: 0 0 0.5rem;
-        text-align: center;
-      }
-      header p {
-        text-align: center;
-        color: var(--soft);
-        margin: 0;
-      }
-      fieldset {
-        border: 0;
-        border-top: 2px dashed var(--line);
-        margin: 1.5rem 0 0;
-        padding: 1rem 0 0;
-      }
-      legend {
-        font:
-          700 1.25rem Georgia,
-          serif;
-        padding-right: 0.5rem;
-      }
-      label {
-        display: block;
-        margin-top: 0.8rem;
-        font-weight: 600;
-      }
-      input,
-      select,
-      textarea,
-      button {
-        font: inherit;
-        width: 100%;
-        margin-top: 0.3rem;
-        padding: 0.7rem;
-        border-radius: 0.5rem;
-        border: 1px solid var(--line);
-        background: var(--card);
-        color: var(--ink);
-      }
-      button {
-        cursor: pointer;
-        font-weight: 700;
-        margin-top: 0.75rem;
-        background: var(--accent);
-        border-color: var(--accent);
-        color: var(--on);
-      }
-      button.second {
-        background: transparent;
-        color: var(--ink);
-        border-color: var(--line);
-      }
-      :focus-visible {
-        outline: 3px solid var(--accent);
-        outline-offset: 2px;
-      }
-      #apercu {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        margin-top: 0.5rem;
-      }
-      #apercu img {
-        width: 5rem;
-        height: 5rem;
-        object-fit: cover;
-        border-radius: 0.5rem;
-      }
-      #etat {
-        font-weight: 600;
-        min-height: 1.5rem;
-      }
-      .puces {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        margin-top: 0.4rem;
-      }
-      .puces label {
-        margin: 0;
-        position: relative;
-      }
-      .puces input {
-        position: absolute;
-        opacity: 0;
-      }
-      .puces span {
-        display: block;
-        padding: 0.5rem 0.9rem;
-        border: 2px solid var(--line);
-        border-radius: 2rem;
-        cursor: pointer;
-        transition: transform 0.15s;
-      }
-      .puces input:checked + span {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: var(--on);
-        transform: scale(1.08) rotate(-2deg);
-      }
-      .puces input:focus-visible + span {
-        outline: 3px solid var(--ink);
-      }
-      .groupe {
-        margin-top: 0.8rem;
-        font-weight: 600;
-      }
-      .pastilles button {
-        width: 2.4rem;
-        height: 2.4rem;
-        border-radius: 50%;
-        margin: 0;
-        border: 3px solid var(--line);
-      }
-      #valise {
-        display: block;
-        width: 11rem;
-        margin: 0.75rem auto 0;
-      }
-      .objet {
-        opacity: 0;
-        transform: translateY(-18px);
-        transition: 0.4s;
-      }
-      .objet.la {
-        opacity: 1;
-        transform: none;
-      }
-      progress {
-        width: 100%;
-        accent-color: var(--accent);
-      }
-      #jauge {
-        text-align: center;
-        margin: 0;
-        color: var(--soft);
-      }
-      .confetti {
-        position: fixed;
-        top: -1rem;
-        width: 0.6rem;
-        height: 1rem;
-        pointer-events: none;
-        animation: chute 2.5s ease-in forwards;
-      }
-      @keyframes chute {
-        to {
-          transform: translateY(105vh) rotate(720deg);
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        * {
-          transition: none !important;
-        }
-        .confetti {
-          display: none;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <header>
-        <h1>Dans ma valise</h1>
-        <p>Je viens bientôt ! Dis-moi ta taille et ce qui te ferait plaisir.</p>
-        <svg
-          id="valise"
-          viewBox="0 0 200 160"
-          role="img"
-          aria-label="Une valise qui se remplit"
-        >
-          <g class="objet">
-            <path
-              d="M30 45l18-12h16l18 12-9 14-7-4v30H46V55l-7 4z"
-              fill="#f2b134"
-            />
-          </g>
-          <g class="objet">
-            <path d="M92 30h34l6 58h-16l-7-36-7 36H86z" fill="#3f7fbf" />
-          </g>
-          <g class="objet">
-            <rect x="145" y="45" width="28" height="40" rx="8" fill="#b77bd6" />
-            <rect x="152" y="32" width="14" height="13" fill="#7a5a92" />
-          </g>
-          <g class="objet">
-            <path d="M55 72h22v14l22 6v12H55z" fill="#2f9e7a" />
-          </g>
-          <g class="objet">
-            <path
-              d="M118 62l8 16 18 2-13 12 4 18-17-9-16 9 3-18-13-12 18-2z"
-              fill="#ef6a5b"
-            />
-          </g>
-          <path
-            d="M75 92V80h50v12"
-            fill="none"
-            stroke="var(--ink)"
-            stroke-width="7"
-          />
-          <rect
-            x="18"
-            y="90"
-            width="164"
-            height="66"
-            rx="14"
-            fill="var(--accent)"
-          />
-          <path d="M55 90v66M145 90v66" stroke="var(--on)" stroke-width="7" />
-          <circle cx="88" cy="118" r="4" fill="var(--on)" />
-          <circle cx="112" cy="118" r="4" fill="var(--on)" />
-          <path
-            d="M86 130q14 12 28 0"
-            fill="none"
-            stroke="var(--on)"
-            stroke-width="4"
-            stroke-linecap="round"
-          />
-        </svg>
-        <progress
-          id="barre"
-          max="10"
-          value="0"
-          aria-label="Avancement"
-        ></progress>
-        <p id="jauge">La valise est vide. Elle te regarde.</p>
-      </header>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dans ma valise</title>
+<style>
+:root{color-scheme:light;--bg:#e8eef2;--card:#fff;--ink:#17263c;--soft:#526178;--line:#b9c6d3;--accent:#a3214f;--on:#fff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111b2a;--card:#1b283b;--ink:#edf2f7;--soft:#a9b7ca;--line:#3b4d66;--accent:#ff8fb1;--on:#21101a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,sans-serif;padding:1rem}
+main{max-width:34rem;margin:auto;background:var(--card);border-radius:2.5rem 2.5rem .75rem .75rem;padding:1.25rem 1.25rem 2rem}
+main::before{content:"";display:block;width:1.4rem;height:1.4rem;margin:0 auto 1rem;border-radius:50%;background:var(--bg);border:4px solid var(--accent)}
+h1{font:700 2.2rem/1.1 Georgia,serif;margin:0 0 .5rem;text-align:center}
+header p{text-align:center;color:var(--soft);margin:0}
+fieldset{border:0;border-top:2px dashed var(--line);margin:1.5rem 0 0;padding:1rem 0 0}
+legend{font:700 1.25rem Georgia,serif;padding-right:.5rem}
+label{display:block;margin-top:.8rem;font-weight:600}
+input,select,textarea,button{font:inherit;width:100%;margin-top:.3rem;padding:.7rem;border-radius:.5rem;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{cursor:pointer;font-weight:700;margin-top:.75rem;background:var(--accent);border-color:var(--accent);color:var(--on)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#etat{font-weight:600;min-height:1.5rem}
+.puces{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+.puces label{margin:0;position:relative}
+.puces input{position:absolute;opacity:0}
+.puces span{display:block;padding:.5rem .9rem;border:2px solid var(--line);border-radius:2rem;cursor:pointer;transition:transform .15s}
+.puces input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--on);transform:scale(1.08) rotate(-2deg)}
+.puces input:focus-visible+span{outline:3px solid var(--ink)}
+.groupe{margin-top:.8rem;font-weight:600}
+.pastilles button{width:2.4rem;height:2.4rem;border-radius:50%;margin:0;border:3px solid var(--line)}
+#valise{display:block;width:11rem;margin:.75rem auto 0}
+.objet{opacity:0;transform:translateY(-18px);transition:.4s}
+.objet.la{opacity:1;transform:none}
+progress{width:100%;accent-color:var(--accent)}
+#jauge{text-align:center;margin:0;color:var(--soft)}
+.confetti{position:fixed;top:-1rem;width:.6rem;height:1rem;pointer-events:none;animation:chute 2.5s ease-in forwards}
+@keyframes chute{to{transform:translateY(105vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.confetti{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Dans ma valise</h1>
+  <p>Je viens bientôt ! Dis-moi ta taille et ce qui te ferait plaisir.</p>
+  <svg id="valise" viewBox="0 0 200 160" role="img" aria-label="Une valise qui se remplit">
+    <g class="objet"><path d="M30 45l18-12h16l18 12-9 14-7-4v30H46V55l-7 4z" fill="#f2b134"/></g>
+    <g class="objet"><path d="M92 30h34l6 58h-16l-7-36-7 36H86z" fill="#3f7fbf"/></g>
+    <g class="objet"><rect x="145" y="45" width="28" height="40" rx="8" fill="#b77bd6"/><rect x="152" y="32" width="14" height="13" fill="#7a5a92"/></g>
+    <g class="objet"><path d="M55 72h22v14l22 6v12H55z" fill="#2f9e7a"/></g>
+    <g class="objet"><path d="M118 62l8 16 18 2-13 12 4 18-17-9-16 9 3-18-13-12 18-2z" fill="#ef6a5b"/></g>
+    <path d="M75 92V80h50v12" fill="none" stroke="var(--ink)" stroke-width="7"/>
+    <rect x="18" y="90" width="164" height="66" rx="14" fill="var(--accent)"/>
+    <path d="M55 90v66M145 90v66" stroke="var(--on)" stroke-width="7"/>
+    <circle cx="88" cy="118" r="4" fill="var(--on)"/><circle cx="112" cy="118" r="4" fill="var(--on)"/>
+    <path d="M86 130q14 12 28 0" fill="none" stroke="var(--on)" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <progress id="barre" max="10" value="0" aria-label="Avancement"></progress>
+  <p id="jauge">La valise est vide. Elle te regarde.</p>
+</header>
 
-      <form id="f">
-        <fieldset>
-          <legend>👋 Toi</legend>
-          <label
-            >Ton prénom<input name="Prénom" required autocomplete="given-name"
-          /></label>
-          <label
-            >Âge (utile pour les enfants)<input
-              name="Âge"
-              type="number"
-              min="0"
-              max="120"
-              inputmode="numeric"
-          /></label>
-        </fieldset>
+<form id="f">
+  <fieldset><legend>👋 Toi</legend>
+    <label>Ton prénom<input name="Prénom" required autocomplete="given-name"></label>
+    <label>Âge (utile pour les enfants)<input name="Âge" type="number" min="0" max="120" inputmode="numeric"></label>
+  </fieldset>
 
-        <fieldset>
-          <legend>📏 Tes tailles</legend>
-          <label
-            >Haut (chemise, t-shirt, pull)
-            <select name="Taille haut">
-              <option value="">Je choisis…</option>
-              <option>XS</option>
-              <option>S</option>
-              <option>M</option>
-              <option>L</option>
-              <option>XL</option>
-              <option>XXL</option>
-              <option>3XL</option>
-              <option>Enfant (voir âge)</option>
-            </select></label
-          >
-          <label
-            >Pantalon<input
-              name="Taille pantalon"
-              placeholder="ex. 40, M, 10 ans"
-          /></label>
-          <label
-            >Pointure (européenne)<input
-              name="Pointure"
-              type="number"
-              min="15"
-              max="50"
-              step="0.5"
-              inputmode="decimal"
-              placeholder="ex. 39"
-          /></label>
-          <label
-            >Coupe préférée
-            <select name="Coupe">
-              <option value="">Peu importe</option>
-              <option>Ajustée</option>
-              <option>Normale</option>
-              <option>Ample</option>
-            </select></label
-          >
-        </fieldset>
+  <fieldset><legend>📏 Tes tailles</legend>
+    <label>Haut (chemise, t-shirt, pull)
+      <select name="Taille haut"><option value="">Je choisis…</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>3XL</option><option>Enfant (voir âge)</option></select></label>
+    <label>Pantalon<input name="Taille pantalon" placeholder="ex. 40, M, 10 ans"></label>
+    <label>Pointure (européenne)<input name="Pointure" type="number" min="15" max="50" step="0.5" inputmode="decimal" placeholder="ex. 39"></label>
+    <label>Coupe préférée
+      <select name="Coupe"><option value="">Peu importe</option><option>Ajustée</option><option>Normale</option><option>Ample</option></select></label>
+  </fieldset>
 
-        <fieldset>
-          <legend>🎨 Tes goûts</legend>
-          <label>Couleurs que tu aimes<input name="Couleurs aimées" /></label>
-          <div class="puces pastilles" id="couleurs"></div>
-          <label>Couleurs ou styles à éviter<input name="À éviter" /></label>
-          <label
-            >Senteur de parfum préférée
-            <select name="Senteur">
-              <option value="">Je choisis…</option>
-              <option value="Florale">🌸 Florale</option>
-              <option value="Fruitée">🍓 Fruitée</option>
-              <option value="Vanillée / sucrée">🍦 Vanillée / sucrée</option>
-              <option value="Fraîche / agrumes">🍋 Fraîche / agrumes</option>
-              <option value="Boisée">🌲 Boisée</option>
-              <option value="Musquée">☁️ Musquée</option>
-              <option value="Orientale / oud">✨ Orientale / oud</option>
-              <option value="Pas de parfum, merci">
-                🚫 Pas de parfum, merci
-              </option>
-            </select></label
-          >
-          <label
-            >Un parfum que tu aimes déjà<input
-              name="Parfum aimé"
-              placeholder="nom ou marque"
-          /></label>
-        </fieldset>
+  <fieldset><legend>🎨 Tes goûts</legend>
+    <label>Couleurs que tu aimes<input name="Couleurs aimées"></label>
+    <div class="puces pastilles" id="couleurs"></div>
+    <label>Couleurs ou styles à éviter<input name="À éviter"></label>
+    <label>Senteur de parfum préférée
+      <select name="Senteur"><option value="">Je choisis…</option><option value="Florale">🌸 Florale</option><option value="Fruitée">🍓 Fruitée</option><option value="Vanillée / sucrée">🍦 Vanillée / sucrée</option><option value="Fraîche / agrumes">🍋 Fraîche / agrumes</option><option value="Boisée">🌲 Boisée</option><option value="Musquée">☁️ Musquée</option><option value="Orientale / oud">✨ Orientale / oud</option><option value="Pas de parfum, merci">🚫 Pas de parfum, merci</option></select></label>
+    <label>Un parfum que tu aimes déjà<input name="Parfum aimé" placeholder="nom ou marque"></label>
+  </fieldset>
 
-        <fieldset>
-          <legend>🎁 Autre chose ?</legend>
-          <label
-            >Écris-le ici<textarea
-              name="Autres envies"
-              rows="4"
-              placeholder="Un sac, une montre, une couleur précise…"
-            ></textarea>
-          </label>
-          <label
-            >Ajoute des photos (modèles, idées)<input
-              id="photos"
-              type="file"
-              accept="image/*"
-              multiple
-          /></label>
-          <div id="apercu"></div>
-        </fieldset>
+  <fieldset><legend>🎁 Autre chose ?</legend>
+    <label>Écris-le ici<textarea name="Autres envies" rows="4" placeholder="Un sac, une montre, une couleur précise…"></textarea></label>
+  </fieldset>
 
-        <button type="submit">Boucler la valise et envoyer</button>
-        <button type="button" class="second" id="wa">
-          Envoyer le texte seul sur WhatsApp
-        </button>
-        <p id="etat" role="status"></p>
-      </form>
-    </main>
+  <button type="submit">Boucler la valise et envoyer</button>
+  <p id="etat" role="status"></p>
+</form>
+</main>
 
-    <script>
-      // Facultatif : ton numéro au format international, sans "+" (ex. 33612345678).
-      // Attention : il sera visible si le dépôt est public.
-      const NUMERO = "";
+<script>
+// À REMPLACER : l'adresse qui recevra les réponses
+const EMAIL = "b.moucer12@gmail.com";
 
-      const $ = (id) => document.getElementById(id);
-      const f = $("f"),
-        photos = $("photos"),
-        etat = $("etat");
-      const CLE = "valise-brouillon";
+const $ = id => document.getElementById(id);
+const f = $("f"), etat = $("etat");
+const CLE = "valise-brouillon";
 
-      // Les listes déroulantes deviennent des boutons à toucher
-      for (const sel of f.querySelectorAll("select")) {
-        const bloc = document.createElement("div");
-        bloc.className = "groupe";
-        bloc.append(sel.parentElement.firstChild.textContent);
-        const puces = document.createElement("div");
-        puces.className = "puces";
-        for (const o of sel.options) {
-          if (
-            !o.value ||
-            o.value === "Je choisis…" ||
-            o.value === "Peu importe"
-          )
-            continue;
-          const l = document.createElement("label"),
-            i = document.createElement("input"),
-            t = document.createElement("span");
-          i.type = "radio";
-          i.name = sel.name;
-          i.value = o.value;
-          t.textContent = o.text;
-          l.append(i, t);
-          puces.append(l);
-        }
-        bloc.append(puces);
-        sel.parentElement.replaceWith(bloc);
-      }
+// Les listes déroulantes deviennent des boutons à toucher
+for (const sel of f.querySelectorAll("select")) {
+  const bloc = document.createElement("div");
+  bloc.className = "groupe";
+  bloc.append(sel.parentElement.firstChild.textContent);
+  const puces = document.createElement("div");
+  puces.className = "puces";
+  for (const o of sel.options) {
+    if (!o.value || o.value === "Je choisis…" || o.value === "Peu importe") continue;
+    const l = document.createElement("label"), i = document.createElement("input"), t = document.createElement("span");
+    i.type = "radio"; i.name = sel.name; i.value = o.value; t.textContent = o.text;
+    l.append(i, t); puces.append(l);
+  }
+  bloc.append(puces);
+  sel.parentElement.replaceWith(bloc);
+}
 
-      // Pastilles de couleur : un toucher ajoute ou retire la couleur
-      const champ = f.elements["Couleurs aimées"];
-      for (const [nom, code] of [
-        ["noir", "#111"],
-        ["blanc", "#fff"],
-        ["beige", "#d8c3a0"],
-        ["rouge", "#d33"],
-        ["rose", "#f48fb1"],
-        ["bleu", "#2867c7"],
-        ["vert", "#2e8b57"],
-        ["jaune", "#f4c430"],
-        ["violet", "#8456b8"],
-      ]) {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.style.background = code;
-        b.title = nom;
-        b.setAttribute("aria-label", nom);
-        b.addEventListener("click", () => {
-          const liste = champ.value
-            .split(",")
-            .map((x) => x.trim())
-            .filter(Boolean);
-          champ.value = (
-            liste.includes(nom)
-              ? liste.filter((x) => x !== nom)
-              : [...liste, nom]
-          ).join(", ");
-          champ.dispatchEvent(new Event("input", { bubbles: true }));
-        });
-        $("couleurs").append(b);
-      }
+// Pastilles de couleur : un toucher ajoute ou retire la couleur
+const champ = f.elements["Couleurs aimées"];
+for (const [nom, code] of [["noir","#111"],["blanc","#fff"],["beige","#d8c3a0"],["rouge","#d33"],["rose","#f48fb1"],["bleu","#2867c7"],["vert","#2e8b57"],["jaune","#f4c430"],["violet","#8456b8"]]) {
+  const b = document.createElement("button");
+  b.type = "button"; b.style.background = code; b.title = nom; b.setAttribute("aria-label", nom);
+  b.addEventListener("click", () => {
+    const liste = champ.value.split(",").map(x => x.trim()).filter(Boolean);
+    champ.value = (liste.includes(nom) ? liste.filter(x => x !== nom) : [...liste, nom]).join(", ");
+    champ.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  $("couleurs").append(b);
+}
 
-      function remplir() {
-        const n = [...new FormData(f)].filter(
-          ([k, v]) => k && String(v).trim(),
-        ).length;
-        $("barre").value = n;
-        document
-          .querySelectorAll(".objet")
-          .forEach((o, i) => o.classList.toggle("la", n > i * 2));
-        $("jauge").textContent =
-          n === 0
-            ? "La valise est vide. Elle te regarde."
-            : n < 4
-              ? "Bon début !"
-              : n < 8
-                ? "Ça se remplit bien."
-                : "Valise presque pleine, bravo !";
-      }
+function remplir() {
+  const n = [...new FormData(f)].filter(([k, v]) => k && String(v).trim()).length;
+  $("barre").value = n;
+  document.querySelectorAll(".objet").forEach((o, i) => o.classList.toggle("la", n > i * 2));
+  $("jauge").textContent = n === 0 ? "La valise est vide. Elle te regarde." : n < 4 ? "Bon début !" : n < 8 ? "Ça se remplit bien." : "Valise presque pleine, bravo !";
+}
 
-      function fete() {
-        for (let i = 0; i < 60; i++) {
-          const c = document.createElement("i");
-          c.className = "confetti";
-          c.style.cssText = `left:${Math.random() * 100}vw;background:hsl(${Math.random() * 360} 80% 60%);animation-delay:${Math.random()}s`;
-          document.body.append(c);
-          setTimeout(() => c.remove(), 4000);
-        }
-      }
+function fete() {
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement("i");
+    c.className = "confetti";
+    c.style.cssText = `left:${Math.random() * 100}vw;background:hsl(${Math.random() * 360} 80% 60%);animation-delay:${Math.random()}s`;
+    document.body.append(c);
+    setTimeout(() => c.remove(), 4000);
+  }
+}
 
-      // Brouillon gardé sur le téléphone (les photos ne le sont pas)
-      try {
-        const d = JSON.parse(localStorage.getItem(CLE) || "{}");
-        for (const [k, v] of Object.entries(d))
-          if (f.elements[k]) f.elements[k].value = v;
-      } catch (e) {}
-      f.addEventListener("input", () => {
-        remplir();
-        try {
-          localStorage.setItem(
-            CLE,
-            JSON.stringify(Object.fromEntries([...new FormData(f)])),
-          );
-        } catch (e) {}
-      });
+// Brouillon gardé sur le téléphone
+try {
+  const d = JSON.parse(localStorage.getItem(CLE) || "{}");
+  for (const [k, v] of Object.entries(d)) if (f.elements[k]) f.elements[k].value = v;
+} catch (e) {}
+f.addEventListener("input", () => {
+  remplir();
+  try { localStorage.setItem(CLE, JSON.stringify(Object.fromEntries([...new FormData(f)]))); } catch (e) {}
+});
 
-      remplir();
+remplir();
 
-      photos.addEventListener("change", () => {
-        $("apercu").replaceChildren(
-          ...[...photos.files].map((file) => {
-            const img = new Image();
-            img.src = URL.createObjectURL(file);
-            img.alt = file.name;
-            return img;
-          }),
-        );
-      });
+const bouton = f.querySelector('[type="submit"]');
 
-      const resume = () =>
-        "Mes réponses pour la valise :\n" +
-        [...new FormData(f)]
-          .filter(([, v]) => String(v).trim())
-          .map(([k, v]) => `${k} : ${v}`)
-          .join("\n");
+f.addEventListener("submit", e => {
+  e.preventDefault();
+  bouton.disabled = true;
+  etat.textContent = "Envoi en cours…";
+  const envoi = document.createElement("form");
+  envoi.method = "POST"; envoi.action = "https://formsubmit.co/" + EMAIL;
+  envoi.hidden = true;
+  const ajouter = (name, value) => {
+    const i = document.createElement("input");
+    i.type = "hidden"; i.name = name; i.value = value; envoi.append(i);
+  };
+  for (const [k, v] of new FormData(f)) if (k && String(v).trim()) ajouter(k, v);
+  ajouter("_subject", "Valise : réponses de " + f.elements["Prénom"].value);
+  ajouter("_template", "table");
+  ajouter("_next", location.origin + location.pathname + "?merci=1");
+  document.body.append(envoi);
+  envoi.submit();
+});
 
-      const whatsapp = () => {
-        if (!f.reportValidity()) return;
-        location.href = `https://wa.me/${NUMERO}?text=${encodeURIComponent(resume())}`;
-      };
-      $("wa").addEventListener("click", whatsapp);
+// Si la personne revient en arrière, le bouton redevient utilisable
+addEventListener("pageshow", () => { bouton.disabled = false; etat.textContent = ""; });
 
-      f.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const texte = resume();
-        const fichiers = [...photos.files];
-        // Les photos voyagent avec un fichier texte, car certaines applis ignorent la légende
-        const tous = [
-          new File([texte], "reponses.txt", { type: "text/plain" }),
-          ...fichiers,
-        ];
-        if (navigator.canShare && navigator.canShare({ files: tous })) {
-          try {
-            await navigator.share({ files: tous, text: texte });
-            fete();
-            etat.textContent =
-              "Partage lancé. Vérifie que le message est bien parti.";
-          } catch (err) {
-            if (err.name !== "AbortError")
-              etat.textContent =
-                "L’envoi a échoué. Utilise le bouton WhatsApp ci-dessous.";
-          }
-        } else if (fichiers.length) {
-          etat.textContent =
-            "Cet appareil ne peut pas envoyer les photos d’ici. Envoie le texte avec le bouton WhatsApp, puis joins les photos dans la discussion.";
-        } else {
-          whatsapp();
-        }
-      });
-    </script>
-  </body>
+// Retour après l'envoi
+if (location.search.includes("merci")) {
+  try { localStorage.removeItem(CLE); } catch (e) {}
+  f.reset(); remplir();
+  $("jauge").textContent = "Merci ! Tes réponses sont envoyées.";
+  $("barre").value = 10;
+  document.querySelectorAll(".objet").forEach(o => o.classList.add("la"));
+  f.hidden = true;
+  fete();
+}
+</script>
+</body>
 </html>
